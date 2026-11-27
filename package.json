@@ -1,0 +1,30 @@
+{
+  "name": "kitora-starter",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "tokens": "node gen-tokens.mjs",
+    "dev": "node gen-tokens.mjs && vite",
+    "build": "node gen-tokens.mjs && tsc -p tsconfig.json && vite build",
+    "preview": "vite preview",
+    "kitora:update": "node scripts/kitora-update.mjs"
+  },
+  "dependencies": {
+    "@kitora/datagrid": "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/datagrid",
+    "@kitora/form": "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/form",
+    "@kitora/primitives": "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/primitives",
+    "@kitora/theme": "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/theme",
+    "@kitora/ui": "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/ui",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.18",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.0.1",
+    "tailwindcss": "^4.1.18",
+    "typescript": "^6.0.2",
+    "vite": "^8.0.0"
+  }
+}
