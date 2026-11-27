@@ -37,4 +37,5 @@ for (const field of ["dependencies", "devDependencies"]) {
 }
 writeFileSync(path, `${JSON.stringify(pj, null, 2)}\n`)
 console.log(changed ? `kitora:update: ${changed} @kitora/* dependencies now at ${tag}; installing` : `kitora:update: already at ${tag}`)
-if (changed) execFileSync("pnpm", ["install"], { stdio: "inherit", cwd: new URL("..", import.meta.url) })
+// the lockfile has to follow the new tags, also where CI=1 makes pnpm default to a frozen lockfile
+if (changed) execFileSync("pnpm", ["install", "--no-frozen-lockfile"], { stdio: "inherit", cwd: new URL("..", import.meta.url) })
