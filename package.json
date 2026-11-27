@@ -10,11 +10,11 @@
     "kitora:update": "node scripts/kitora-update.mjs"
   },
   "dependencies": {
-    "@kitora/datagrid": "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/datagrid",
-    "@kitora/form": "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/form",
-    "@kitora/primitives": "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/primitives",
-    "@kitora/theme": "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/theme",
-    "@kitora/ui": "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/ui",
+    "@kitora/datagrid": "github:kitorajs/packages#snap-20261127-29ac36d-7&path:/datagrid",
+    "@kitora/form": "github:kitorajs/packages#snap-20261127-29ac36d-7&path:/form",
+    "@kitora/primitives": "github:kitorajs/packages#snap-20261127-29ac36d-7&path:/primitives",
+    "@kitora/theme": "github:kitorajs/packages#snap-20261127-29ac36d-7&path:/theme",
+    "@kitora/ui": "github:kitorajs/packages#snap-20261127-29ac36d-7&path:/ui",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },

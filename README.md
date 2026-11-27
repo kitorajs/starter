@@ -58,7 +58,7 @@ You need Node 20.19 or later and **pnpm**. npm, Yarn and Bun cannot install Kito
 Add it at the same tag as the others (copy the tag from `package.json`), then import its CSS. For example the charts:
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/charts"
+pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-7&path:/charts"
 ```
 
 ```css
