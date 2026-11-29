@@ -75,7 +75,7 @@ writeFileSync(new URL("./src/tokens.css", import.meta.url), toTailwindV4(buildTh
 Add it at the same tag as the others (copy the tag from `package.json`), then import its CSS. For example the toasts and alerts:
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261129-a72ecb9&path:/feedback"
+pnpm add "github:kitorajs/packages#snap-20261129-9653a4c&path:/feedback"
 ```
 
 ```css
