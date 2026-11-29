@@ -26,6 +26,16 @@ const ROLES: { value: Role; label: string }[] = [
   { value: "editor", label: "Editor" },
   { value: "viewer", label: "Viewer" },
 ]
+// The help beside the Role label: what each role may do, as data (a definition's field node takes the same shape).
+const ROLE_HELP = {
+  title: "Roles",
+  body: "What the new member may do in this workspace. You can change it later.",
+  sections: [
+    { title: "Admin", body: "Everything, including members, billing and deleting the workspace." },
+    { title: "Editor", body: "Create and change projects and their content." },
+    { title: "Viewer", body: "Read everything, change nothing." },
+  ],
+}
 const ROLE_FILTER = [{ value: "all", label: "All roles" }, ...ROLES]
 const roleLabel = (role: Role) => ROLES.find((r) => r.value === role)?.label ?? role
 const initials = (name: string) => name.split(" ").map((w) => w[0]).join("").slice(0, 2)
@@ -124,7 +134,7 @@ export function MembersPage() {
           >
             <TextField name="name" label="Name" placeholder="Erin Walsh" required />
             <TextField name="email" label="Email" type="email" placeholder="erin@example.com" required rules={[v.email("Enter a valid email")]} />
-            <SelectField name="role" label="Role" options={ROLES} />
+            <SelectField name="role" label="Role" options={ROLES} help={ROLE_HELP} />
           </FormDialog>
         </>
       }

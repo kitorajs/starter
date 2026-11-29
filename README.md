@@ -14,9 +14,9 @@ A real app to start from: Vite, React, Tailwind v4 and TypeScript with the [Kito
 
 ![The members page: four members in a grid with avatars, emails and role badges, a role filter, and the Reset demo data and Invite member buttons](docs/screenshots/2-members.png)
 
-**Invite a member.** A `FormDialog` from `@kitora/form`: required fields and an email rule, errors shown when you leave a field; the new member appears in the grid.
+**Invite a member.** A `FormDialog` from `@kitora/form`: required fields and an email rule, errors shown when you leave a field, and a help button after the Role label that explains each role (`help` on the field); the new member appears in the grid.
 
-![The invite dialog showing "Enter a valid email" under an incomplete address](docs/screenshots/3-invite.png)
+![The invite dialog showing "Enter a valid email" under an incomplete address, and a help button after the Role label](docs/screenshots/3-invite.png)
 
 **Settings.** A form engine form in carded sections: text fields, a textarea, a select and switches, saved with one button, and the email domain's checks as a `CheckList` from `@kitora/feedback` (passed, failed with a Check again button, not checked yet).
 
@@ -75,7 +75,7 @@ writeFileSync(new URL("./src/tokens.css", import.meta.url), toTailwindV4(buildTh
 Add it at the same tag as the others (copy the tag from `package.json`), then import its CSS. For example the toasts and alerts:
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261129-9653a4c&path:/feedback"
+pnpm add "github:kitorajs/packages#snap-20261129-cf3d81d&path:/feedback"
 ```
 
 ```css
