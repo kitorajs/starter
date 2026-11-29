@@ -18,9 +18,9 @@ A real app to start from: Vite, React, Tailwind v4 and TypeScript with the [Kito
 
 ![The invite dialog showing "Enter a valid email" under an incomplete address](docs/screenshots/3-invite.png)
 
-**Settings.** A form engine form in carded sections: text fields, a textarea, a select and switches, saved with one button.
+**Settings.** A form engine form in carded sections: text fields, a textarea, a select and switches, saved with one button, and the email domain's checks as a `CheckList` from `@kitora/feedback` (passed, failed with a Check again button, not checked yet).
 
-![The settings page: a Profile card with name, email and about you, and a Preferences card with the time zone and two notification switches](docs/screenshots/4-settings.png)
+![The settings page: a Profile card with name, email and about you, an Email domain card with four check results, and a Preferences card with the time zone and two notification switches](docs/screenshots/4-settings.png)
 
 **Workspaces.** The sidebar's header is a workspace switcher (`@kitora/sidebar`); its "Create workspace" opens the create-workspace dialog from `@kitora/auth`: the address is suggested from the name until you edit it, checked for availability as you type, and the new workspace opens when it is created. The account menu's "First-run page" shows what a signed-in user with no workspace sees.
 
@@ -75,7 +75,7 @@ writeFileSync(new URL("./src/tokens.css", import.meta.url), toTailwindV4(buildTh
 Add it at the same tag as the others (copy the tag from `package.json`), then import its CSS. For example the toasts and alerts:
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261127-ace15d0&path:/feedback"
+pnpm add "github:kitorajs/packages#snap-20261129-a72ecb9&path:/feedback"
 ```
 
 ```css

@@ -1,9 +1,11 @@
 import { CheckCircle2 } from "lucide-react"
+import { useCallback, useEffect, useState } from "react"
+import { CheckList, CheckListItem, type CheckStatus } from "@kitora/feedback"
 import { SelectField, SwitchField, TextareaField, TextField } from "@kitora/form/fields"
 import { kit } from "@kitora/form/core"
 import { Form, useForm } from "@kitora/form/react"
 import { ShellPage } from "@kitora/shell"
-import { buttonVariants } from "@kitora/ui/button"
+import { Button, buttonVariants } from "@kitora/ui/button"
 import type { ReactNode } from "react"
 
 interface Profile {
@@ -43,6 +45,62 @@ function Section({ title, description, children }: { title: string; description:
   )
 }
 
+type DomainCheck = { id: string; title: string; status: CheckStatus; description: ReactNode }
+
+// stub: replace with your API (GET /workspace/domain-checks)
+async function checkDomain(): Promise<DomainCheck[]> {
+  await new Promise((resolve) => setTimeout(resolve, 600))
+  return [
+    { id: "verified", title: "acme.example.com is verified", status: "passed", description: "The TXT record was found." },
+    { id: "spf", title: "Mail from your domain is allowed", status: "passed", description: "The SPF record names Acme's mail servers." },
+    {
+      id: "dkim",
+      title: "Mail is signed",
+      status: "failed",
+      description: (
+        <>
+          Add a TXT record named <code>acme._domainkey</code> with the key from your mail provider, then check again.
+        </>
+      ),
+    },
+    { id: "bounce", title: "Bounces reach you", status: "skipped", description: "Not checked until mail is signed." },
+  ]
+}
+
+/** The workspace's email domain checks: one line per check, run again on demand. */
+function DomainChecks() {
+  const [checks, setChecks] = useState<DomainCheck[] | null>(null)
+  const [running, setRunning] = useState(true)
+  const run = useCallback(() => {
+    setRunning(true)
+    void checkDomain().then((next) => {
+      setChecks(next)
+      setRunning(false)
+    })
+  }, [])
+  useEffect(run, [run])
+  const shown = checks ?? [{ id: "loading", title: "Checking acme.example.com", status: "running" as const, description: "This takes a few seconds." }]
+  return (
+    <CheckList aria-label="Email domain checks">
+      {shown.map((c) => (
+        <CheckListItem
+          key={c.id}
+          status={running ? "running" : c.status}
+          title={c.title}
+          description={running ? "Checking…" : c.description}
+          action={
+            c.status === "failed" && !running ? (
+              <Button size="sm" variant="outline" onClick={run}>
+                Check again
+              </Button>
+            ) : undefined
+          }
+        />
+      ))}
+    </CheckList>
+  )
+}
+
 /** The account settings: a form engine form in carded sections, saved with one button. */
 export function SettingsPage() {
   const form = useForm<Profile, Profile, Profile>({ defaultValues, validateOn: "blur", revalidateOn: "change" })
@@ -53,6 +111,9 @@ export function SettingsPage() {
           <TextField name="name" label="Name" required />
           <TextField name="email" label="Email" type="email" required rules={[v.email("Enter a valid email")]} />
           <TextareaField name="bio" label="About you" rows={3} placeholder="A line or two for your teammates" />
+        </Section>
+        <Section title="Email domain" description="What Acme checked before sending mail from your domain.">
+          <DomainChecks />
         </Section>
         <Section title="Preferences" description="Where you are and what we send you.">
           <SelectField name="timezone" label="Time zone" options={TIMEZONES} />

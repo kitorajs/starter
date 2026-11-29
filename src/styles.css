@@ -9,6 +9,7 @@
 @import "@kitora/sidebar/tailwind.css";
 @import "@kitora/display/tailwind.css";
 @import "@kitora/charts/tailwind.css";
+@import "@kitora/feedback/tailwind.css";
 @import "@kitora/form/tailwind.css";
 @import "@kitora/datagrid/tailwind.css";
 @import "@kitora/auth/tailwind.css";
