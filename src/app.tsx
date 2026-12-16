@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, type ComponentType } from "react"
 import { AppWindow, ChevronDown, DoorOpen, LayoutDashboard, LifeBuoy, Moon, Settings, Sun, Users } from "lucide-react"
 import { CreateWorkspaceDialog, FirstWorkspacePage, type NewWorkspace } from "@kitora/auth/ui"
 import { AppShell, breadcrumbsFor, ShellBreadcrumbs, ShellHeader, ShellUserMenu } from "@kitora/shell"
-import { Sidebar, SidebarNav, WorkspaceSwitcher, type NavSection, type SidebarIconComponent, type WorkspaceOption } from "@kitora/sidebar"
+import { Sidebar, SidebarBrand, SidebarNav, WorkspaceSwitcher, type NavSection, type SidebarIconComponent, type WorkspaceOption } from "@kitora/sidebar"
 import { useLanguage, useTheme } from "@kitora/theme/react"
 import { Button } from "@kitora/ui/button"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from "@kitora/ui/dropdown-menu"
@@ -69,16 +69,17 @@ function availability(workspaces: readonly Workspace[]) {
 }
 
 /**
- * The workspace switcher in the sidebar's header (`@kitora/sidebar`), with the Kitora mark for Acme and an initials
- * tile for the others; "Create workspace" opens `@kitora/auth`'s dialog (form, suggested address, availability check).
+ * The sidebar's header (`@kitora/sidebar`): the product's brand (its mark, light and dark, and its name, a link home;
+ * the mark alone in the rail) over the workspace switcher with an initials tile per workspace; "Create workspace"
+ * opens `@kitora/auth`'s dialog (form, suggested address, availability check).
  */
 function Workspaces({ workspaces, current, onSelect, onCreate }: { readonly workspaces: readonly Workspace[]; readonly current: string; readonly onSelect: (id: string) => void; readonly onCreate: (w: NewWorkspace) => void }) {
-  const { scheme } = useTheme()
   const [creating, setCreating] = useState(false)
   const checkSlug = useMemo(() => availability(workspaces), [workspaces])
-  const options: readonly WorkspaceOption[] = workspaces.map((w) => ({ id: w.id, name: w.name, detail: `acme.example.com/${w.slug}`, icon: w.id === "acme" ? { src: scheme === "dark" ? markDarkUrl : markUrl } : { initials: w.name.slice(0, 2).toUpperCase() } }))
+  const options: readonly WorkspaceOption[] = workspaces.map((w) => ({ id: w.id, name: w.name, detail: `acme.example.com/${w.slug}`, icon: { initials: w.name.slice(0, 2).toUpperCase() } }))
   return (
     <>
+      <SidebarBrand name="Acme Cloud" logo={{ src: markUrl, srcDark: markDarkUrl }} href={`#${HOME}`} />
       <WorkspaceSwitcher workspaces={options} current={current} onSelect={onSelect} actions={[{ id: "create", label: "Create workspace", onSelect: () => setCreating(true) }]} />
       <CreateWorkspaceDialog open={creating} onOpenChange={setCreating} slugPrefix="acme.example.com/" checkSlug={checkSlug} onSubmit={onCreate} />
     </>

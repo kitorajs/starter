@@ -2,7 +2,7 @@
 
 A real app to start from: Vite, React, Tailwind v4 and TypeScript with the [Kitora](https://kitorajs.github.io) components, installed straight from GitHub. An app shell with a sidebar, a workspace switcher, a header and three working pages, in Kitora's default theme (the one the Kitora site uses), with light and dark mode and a live design-language switch. Clone it, run two commands, and make the pages your own.
 
-![The dashboard: the sidebar with the Acme workspace and the Kitora mark, stat cards with sparklines, a stacked area chart of visits and an activity feed](docs/screenshots/1-dashboard.png)
+![The dashboard: the sidebar with the app's brand (the Kitora mark and "Acme Cloud") above the Acme workspace, stat cards with sparklines, a stacked area chart of visits and an activity feed](docs/screenshots/1-dashboard.png)
 
 > **Pre-release.** Kitora is not on npm yet. Its packages install from [kitorajs/packages](https://github.com/kitorajs/packages), one tagged *snapshot* at a time (`snap-<date>-<source commit>`); this starter pins one. APIs can still change between snapshots.
 
@@ -22,9 +22,9 @@ A real app to start from: Vite, React, Tailwind v4 and TypeScript with the [Kito
 
 ![The settings page: a Profile card with name, email and about you, an Email domain card with four check results, and a Preferences card with the time zone and two notification switches](docs/screenshots/4-settings.png)
 
-**Workspaces.** The sidebar's header is a workspace switcher (`@kitora/sidebar`); its "Create workspace" opens the create-workspace dialog from `@kitora/auth`: the address is suggested from the name until you edit it, checked for availability as you type, and the new workspace opens when it is created. The account menu's "First-run page" shows what a signed-in user with no workspace sees.
+**Brand and workspaces.** The sidebar's header shows the app's brand, `SidebarBrand` (`@kitora/sidebar`): the logo with a light and a dark image, the name, a link home; in the rail it is the logo alone, named by a tooltip. Under it sits the workspace switcher; its "Create workspace" opens the create-workspace dialog from `@kitora/auth`: the address is suggested from the name until you edit it, checked for availability as you type, and the new workspace opens when it is created. The account menu's "First-run page" shows what a signed-in user with no workspace sees.
 
-![The workspace switcher open: Acme with the Kitora mark and Widgets Inc with an initials tile, and Create workspace](docs/screenshots/5-workspaces.png)
+![The workspace switcher open under the brand: Acme and Widgets Inc with initials tiles, and Create workspace](docs/screenshots/5-workspaces.png)
 
 ![The create-workspace dialog: the name Acme and the address acme, marked "This address is already in use"](docs/screenshots/6-create-workspace.png)
 
@@ -50,7 +50,7 @@ You need Node 20.19 or later and **pnpm**. npm, Yarn and Bun cannot install Kito
 
 | File | What it does |
 |---|---|
-| `src/app.tsx` | The shell: sidebar (with the workspace switcher and the create-workspace dialog), header, the page list, the first-run page and the address-bar routing (`#/members`). Add a page to `PAGES` and `NAV`. |
+| `src/app.tsx` | The shell: sidebar (with the brand, the workspace switcher and the create-workspace dialog), header, the page list, the first-run page and the address-bar routing (`#/members`). Add a page to `PAGES` and `NAV`. |
 | `src/pages/` | The three pages: `dashboard.tsx`, `members.tsx`, `settings.tsx`. |
 | `src/main.tsx` | The theme kit's `ThemeProvider`: light, dark or the system's choice, and the design language, both remembered in the browser. |
 | `src/theme-options.ts`, `vite.config.ts` | One set of theme options for the provider and for `themeInitScript`, which `vite.config.ts` puts at the top of `<head>`: a stored dark choice paints dark on the first frame, with no white flash. |
@@ -75,7 +75,7 @@ writeFileSync(new URL("./src/tokens.css", import.meta.url), toTailwindV4(buildTh
 Add it at the same tag as the others (copy the tag from `package.json`), then import its CSS. For example the toasts and alerts:
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261204-49dab59&path:/feedback"
+pnpm add "github:kitorajs/packages#snap-20261216-1bd4c38&path:/feedback"
 ```
 
 ```css
@@ -107,4 +107,4 @@ The `packages` list is there for pnpm 9, which refuses the file without it; `.np
 
 ## Licence
 
-MIT, see [LICENSE](LICENSE). The Kitora mark in `src/assets/` is the Kitora project's logo; replace it with your own.
+MIT, see [LICENSE](LICENSE). The Kitora mark in `src/assets/` (shown by the sidebar brand) is the Kitora project's logo; replace it with your own.
